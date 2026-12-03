@@ -37,14 +37,14 @@
 
 ## 🚀 技术栈
 
-- **SSR 框架**：Next.js 16.4.6 App Router
+- **SSR 框架**：Next.js 16.5.0 App Router
 - **前端框架**：React 19.3.1
 - **开发语言**：TypeScript 6.0.3
 - **状态管理**：Zustand 5.1.0
 - **UI 组件库**：shadcn/ui + radix-ui
 - **样式方案**：Tailwind CSS 4.3.5 + Sass
-- **图标方案**：Heroicons + lucide-react 1.73.0
-- **代码规范**：ESLint 10.15.0 + Next.js 官方 flat config + oxfmt 0.79.0
+- **图标方案**：Heroicons + lucide-react 1.86.0
+- **代码规范**：ESLint 10.16.0 + Next.js 官方 flat config + oxfmt 0.81.0
 - **提交规范**：simple-git-hooks + lint-staged + commitlint
 - **API 封装**：Axios 1.21.1
 - **测试体系**：Vitest + Testing Library + Playwright + MSW 3 + jest-axe
@@ -55,6 +55,12 @@
 
 - Node.js 24 LTS（Krypton；支持范围 `>=24.15.0 <25`，推荐最新 24.x）
 - pnpm `12.16.1`
+
+### 依赖升级兼容说明
+
+- Node.js 下限与 Next.js/jsdom 的运行要求对齐为 24.15.0；CI 同时验证该最低版本与最新 24.x。
+- TypeScript 保持 6.0.3：TypeScript 7.0 暂不提供编程式 API，`eslint-config-next` 的 peer 范围为 `typescript >=4.8.4 <6.1.0`。
+- `@types/node` 保持在 24.x，与 Node.js 24 LTS 运行时基线一致。
 
 ### 安装依赖
 
@@ -142,7 +148,7 @@ tests/e2e/             # Playwright E2E 用例
 - ✅ commitlint 校验 Conventional Commit 信息
 - ✅ TypeScript 严格类型检查，提交前可运行 `pnpm typecheck`
 
-ESLint 10 使用 `eslint-config-next@16.4.0` 起提供的官方兼容处理。`pnpm-workspace.yaml` 仅为 `eslint-plugin-react@7.37.5`、`eslint-plugin-import@2.32.0` 和 `eslint-plugin-jsx-a11y@6.10.2` 修正 ESLint peer 范围；这些插件的上游声明尚未包含 ESLint 10。升级插件时需重新检查兼容性，并运行 `pnpm peers check` 与 `pnpm lint`；上游声明支持后移除对应修正。详见 [Next.js 官方说明](https://nextjs.org/docs/app/guides/upgrading/version-16#installation-fails-after-upgrading-eslint)。
+ESLint 10 使用 `eslint-config-next`（当前 16.5.0）自 16.4.0 起提供的官方兼容处理。`pnpm-workspace.yaml` 仅为 `eslint-plugin-react@7.37.5`、`eslint-plugin-import@2.32.0` 和 `eslint-plugin-jsx-a11y@6.10.2` 修正 ESLint peer 范围；这些插件的上游声明尚未包含 ESLint 10。升级插件时需重新检查兼容性，并运行 `pnpm peers check` 与 `pnpm lint`；上游声明支持后移除对应修正。详见 [Next.js 官方说明](https://nextjs.org/docs/app/guides/upgrading/version-16#installation-fails-after-upgrading-eslint)。
 
 ## 🧪 测试与质量门禁
 
